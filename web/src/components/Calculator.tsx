@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { site } from "@/content/site";
+import PrivacyNote from "@/components/PrivacyNote";
 
 const fmt = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 const short = (d: Date) => d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
@@ -54,10 +55,10 @@ export default function Calculator() {
   const inp = "w-full rounded-2xl border border-ink/20 bg-white px-4 py-3 text-base transition focus:border-clay focus:outline-none focus:ring-2 focus:ring-clay/30";
 
   return (
-    <section className="wrap pb-8">
-      <div className="grid overflow-hidden rounded-[2rem] bg-white shadow-xl ring-1 ring-ink/10 lg:grid-cols-[1fr_1.05fr]">
-        <form onSubmit={go} noValidate className="p-5 md:p-8" aria-label="Due date calculator">
-          <h2 className="display text-2xl">Your details</h2>
+    <section className="wrap flex flex-1 flex-col pb-8">
+      <div className="grid flex-1 overflow-hidden rounded-[2rem] bg-white shadow-xl ring-1 ring-ink/10 lg:grid-cols-[1fr_1.05fr]">
+        <form onSubmit={go} noValidate className="flex flex-col justify-center p-5 md:p-8" aria-label="Due date calculator">
+          <h2 className="display h-card">Your details</h2>
           <p className="mt-1 text-ink-soft">Takes ten seconds. The calculation happens in your browser.</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-[1.4fr_1fr]">
             <div><label htmlFor="c-lmp" className={lab}>First day of last period *</label><input id="c-lmp" name="lmp" type="date" min={min} max={today} required className={inp} /></div>
@@ -70,10 +71,10 @@ export default function Calculator() {
               <div><label htmlFor="c-mob" className={lab}>Mobile</label><input id="c-mob" name="mobile" inputMode="numeric" autoComplete="tel-national" placeholder="10 digits" className={inp} /></div>
               <div className="sm:col-span-2"><label htmlFor="c-em" className={lab}>Email</label><input id="c-em" name="email" type="email" autoComplete="email" className={inp} /></div>
             </div>
-            <p className="mt-2 text-sm text-ink-soft">Leave these blank and nothing is sent anywhere.</p>
           </details>
-          <button className="btn btn-clay mt-5 w-full sm:w-auto" disabled={busy}>{busy ? "Calculating…" : "Calculate my due date"} <span aria-hidden>→</span></button>
-          {err && <p role="alert" className="mt-3 rounded-xl bg-clay/10 p-3 text-clay-dark">{err}</p>}
+          <button className="btn btn-clay mt-5 w-full sm:w-auto sm:self-start" disabled={busy}>{busy ? "Calculating…" : "Calculate my due date"} <span aria-hidden>→</span></button>
+          <PrivacyNote className="mt-3">If you add your name and mobile, they are saved with your email, last period date, cycle length and due date so our team can contact you. Otherwise nothing is sent.</PrivacyNote>
+          {err && <p role="alert" className="mt-3 rounded-2xl bg-clay/10 p-3 text-clay-dark">{err}</p>}
         </form>
 
         <div aria-live="polite" className="bg-gradient-to-br from-[#7A1550] to-[#4A0B32] p-5 text-white md:p-8">
@@ -106,14 +107,14 @@ export default function Calculator() {
                   ["Second trimester ends (week 27)", addDays(res.lmp, 27 * 7 + 6)],
                   ["Estimated due date (week 40)", res.due],
                 ].map(([l, d]) => { const dt = d as Date; const past = dt <= new Date(); return (
-                  <li key={l as string} className="flex items-center justify-between gap-3 rounded-xl bg-white/10 px-3 py-2"><span className="flex items-center gap-2"><span aria-hidden className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${past ? "bg-[#FFB3D1] text-[#4A0B32]" : "border border-white/40"}`}>{past ? "✓" : ""}</span>{l as string}</span><span className="font-bold">{short(dt)}</span></li>
+                  <li key={l as string} className="flex items-center justify-between gap-3 rounded-2xl bg-white/10 px-3 py-2"><span className="flex items-center gap-2"><span aria-hidden className={`grid h-5 w-5 place-items-center rounded-full text-[11px] ${past ? "bg-[#FFB3D1] text-[#4A0B32]" : "border border-white/40"}`}>{past ? "✓" : ""}</span>{l as string}</span><span className="font-bold">{short(dt)}</span></li>
                 ); })}
               </ol>
 
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href={`/resources/pregnancy/week-${wk}`} className="btn btn-light !px-5 !py-2.5">Read about week {wk} →</Link>
                 <Link href="/resources/hospital-bag-checklist" className="btn btn-ghost-light !px-5 !py-2.5">Hospital bag checklist</Link>
-                <Link href="/contact?doctor=Dr%20Hetal%20Jadav" className="btn btn-clay !px-5 !py-2.5">Book with Dr Hetal</Link>
+                <Link href="/contact?doctor=Dr%20Hetal%20Jadav" className="btn btn-clay !px-5 !py-2.5">Book with Dr Hetal Jadav</Link>
               </div>
               {saved === "ok" && <p role="status" className="mt-3 text-sm text-[#F8DCE9]">Thank you. Our team may contact you.</p>}
               {saved === "fail" && <p role="status" className="mt-3 text-sm text-[#F8DCE9]">We could not save your details, but your result above is still correct.</p>}

@@ -9,33 +9,52 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resources/womens-health" },
 };
 
+const COLOURS = ["#c2346b", "#6b4a9c", "#c2562b", "#1f7a68"];
+
 export default async function Page() {
   const data = await getContent<{ categories: WhCategory[] }>("womens-health");
   const cats = data?.categories ?? [];
   return (
     <>
       <PageHero image="/img/womens-health-journey.jpg" eyebrow="Women's health" title={<>A library for <em className="text-clay">every age.</em></>} intro="Plain-language guides. General information only, so please talk to your gynecologist about your own health." />
-      <div className="wrap space-y-6 pb-8">
+      <div className="wrap pb-8">
         {cats.length === 0 && <p role="alert">Content is temporarily unavailable.</p>}
-        {cats.map((c) => (
-          <section key={c.id} aria-labelledby={`c-${c.id}`}>
-            <h2 id={`c-${c.id}`} className="display reveal text-3xl md:text-5xl">{c.title}</h2>
-            <p className="reveal mt-2 text-ink-soft">{c.description}</p>
-            <ul className="mt-6 divide-y divide-ink/15 border-y border-ink/15">
-              {c.isBridge
-                ? c.bridgeLinks.map((l) => <li key={l.url} className="reveal"><Link href={l.url} className="display flex justify-between py-5 text-2xl transition-colors hover:text-clay">{l.label}<span aria-hidden>→</span></Link></li>)
-                : c.articles.map((a) => (
-                  <li key={a.id} className="reveal">
-                    <Link href={`/resources/womens-health/${a.slug}`} className="group grid gap-1 py-5 md:grid-cols-[1fr_1fr_auto] md:items-center">
-                      <span className="display text-2xl transition-colors group-hover:text-clay">{a.title}</span>
-                      <span className="text-ink-soft">{a.excerpt}</span>
-                      <span aria-hidden className="hidden md:block">→</span>
+        <nav aria-label="Topics" className="flex flex-wrap justify-center gap-2 border-b border-ink/10 pb-4 pt-2">
+          {cats.map((c, i) => (
+            <a key={c.id} href={`#t-${c.id}`} className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition hover:-translate-y-0.5" style={{ background: `color-mix(in srgb, ${COLOURS[i % COLOURS.length]} 12%, white)`, color: COLOURS[i % COLOURS.length] }}>
+              <span aria-hidden>{c.icon}</span>{c.title}
+            </a>
+          ))}
+        </nav>
+        {cats.map((c, i) => {
+          const links = c.isBridge
+            ? c.bridgeLinks.map((l) => ({ href: l.url, title: l.label, text: "" }))
+            : c.articles.map((a) => ({ href: `/resources/womens-health/${a.slug}`, title: a.title, text: a.excerpt }));
+          return (
+            <section key={c.id} id={`t-${c.id}`} aria-labelledby={`c-${c.id}`} className="grid gap-4 border-b border-ink/10 py-7 last:border-0 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12" style={{ "--c": COLOURS[i % COLOURS.length] } as React.CSSProperties}>
+              <div className="reveal flex items-start gap-4">
+                <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full text-3xl" style={{ background: "color-mix(in srgb, var(--c) 14%, white)" }} aria-hidden>{c.icon}</span>
+                <div>
+                  <h2 id={`c-${c.id}`} className="display h-sec">{c.title}</h2>
+                  <p className="mt-1 text-ink-soft">{c.description}</p>
+                </div>
+              </div>
+              <ul className="space-y-1">
+                {links.map((l) => (
+                  <li key={l.href} className="reveal">
+                    <Link href={l.href} className="hrow group flex items-center gap-4 rounded-r-2xl py-3 pl-5 pr-3">
+                      <span className="flex-1">
+                        <span className="display block text-xl group-hover:text-[var(--c)]">{l.title}</span>
+                        {l.text && <span className="block text-[15px] text-ink-soft">{l.text}</span>}
+                      </span>
+                      <span aria-hidden className="hrow-go">→</span>
                     </Link>
                   </li>
                 ))}
-            </ul>
-          </section>
-        ))}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </>
   );

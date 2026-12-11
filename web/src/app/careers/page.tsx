@@ -1,6 +1,6 @@
+import EmailLink from "@/components/EmailLink";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -16,7 +16,7 @@ export default function Careers() {
         <div className="reveal max-w-2xl rounded-3xl bg-cream-2 p-10">
           <h2 className="display text-3xl">No specific openings right now</h2>
           <p className="mt-4 text-ink-soft">We don&rsquo;t have specific positions listed at this time, but we welcome you to reach out and share your background with us. We&rsquo;ll keep it on file and get in touch if a suitable opportunity comes up.</p>
-          <a href={`mailto:${site.email}?subject=Career enquiry`} className="btn btn-clay mt-5">Email us your details</a>
+          <EmailLink subject="Career enquiry" className="btn btn-clay mt-5">Email us your details</EmailLink>
         </div>
       </section>
     </>

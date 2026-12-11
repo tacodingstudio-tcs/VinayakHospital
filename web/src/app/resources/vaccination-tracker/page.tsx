@@ -14,8 +14,9 @@ export default async function Page() {
   return (
     <>
       <PageHero image="/img/child-checkup-2.jpeg" eyebrow="Child health" title={<>Every dose, <em className="text-clay">on record.</em></>} intro="Add your child's date of birth to see an approximate schedule and mark vaccines as given." />
-      <section className="wrap pb-6" aria-labelledby="vi-h">
-        <h2 id="vi-h" className="display text-2xl md:text-3xl">Good to know about vaccination</h2>
+      {schedule.length > 0 && <div className="wrap pb-5 sm:hidden"><a href="#tracker" className="btn btn-clay">Start tracking ↓</a></div>}
+      <section className="wrap pb-8" aria-labelledby="vi-h">
+        <h2 id="vi-h" className="display h-sec">Good to know about vaccination</h2>
         <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {[
             ["Why vaccinate", "Vaccines help protect your child from serious preventable illnesses, and following the schedule helps protect other children too."],
@@ -28,8 +29,8 @@ export default async function Page() {
         </div>
       </section>
       {schedule.length > 0 && (
-        <section className="wrap pb-6" aria-labelledby="vg-h">
-          <h2 id="vg-h" className="display text-2xl md:text-3xl">Important vaccines at a glance</h2>
+        <section className="wrap pb-8" aria-labelledby="vg-h">
+          <h2 id="vg-h" className="display h-sec">Important vaccines at a glance</h2>
           <p className="mt-1 max-w-2xl text-ink-soft">A general reference by age. Timing and the vaccines used can vary, so always confirm with your pediatrician.</p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from(new Set(schedule.map((v) => v.ageGroup))).map((g) => {
@@ -44,7 +45,7 @@ export default async function Page() {
           </div>
         </section>
       )}
-      {schedule.length ? <VaccinationTracker schedule={schedule} /> : <p className="wrap pb-8" role="alert">Schedule is temporarily unavailable.</p>}
+      {schedule.length ? <div id="tracker"><VaccinationTracker schedule={schedule} /></div> : <p className="wrap pb-8" role="alert">Schedule is temporarily unavailable.</p>}
     </>
   );
 }

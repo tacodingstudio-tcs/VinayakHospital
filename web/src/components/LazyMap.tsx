@@ -25,7 +25,7 @@ export default function LazyMap({ className = "" }: { className?: string }) {
           <div>
             <p className="display text-xl text-[#176553]">{site.short}</p>
             <p className="mt-1 text-sm text-ink-soft">{site.address}</p>
-            <button onClick={() => setOn(true)} className="btn btn-clay mt-3 !py-2 !text-sm">Show map</button>
+            <button onClick={() => setOn(true)} className="btn btn-ghost mt-3 !py-2 !text-sm">Show map</button>
           </div>
         </div>
       )}

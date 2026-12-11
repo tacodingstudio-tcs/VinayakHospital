@@ -12,7 +12,7 @@ export default function PageHero({ eyebrow, title, intro }: { eyebrow: string; t
   const sc = SCENES[k];
   const id = `ph${k}`;
   return (
-    <section className="hero-dark relative isolate mb-5 flex min-h-[300px] items-end overflow-hidden text-cream" style={{ height: "34svh" }}>
+    <section className="hero-dark relative isolate mb-3 flex min-h-[300px] items-end overflow-hidden text-cream">
       <svg className="absolute inset-0 -z-10 h-full w-full" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" aria-hidden focusable="false">
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={sc.sky[0]} /><stop offset="1" stopColor={sc.sky[1]} /></linearGradient>
@@ -31,10 +31,10 @@ export default function PageHero({ eyebrow, title, intro }: { eyebrow: string; t
         <path className="bob" style={{ animationDelay: "1s" }} d="M1380,380 C1377,372 1366,374 1366,383 C1366,391 1377,396 1380,402 C1383,396 1394,391 1394,383 C1394,374 1383,372 1380,380Z" fill="#ffc7a1" opacity=".9" />
         <path d="M0,600 L0,572 C400,548 1000,590 1600,556 L1600,600Z" fill="#fff7ee" />
       </svg>
-      <div className="wrap w-full pb-6 pt-28 md:pb-6">
+      <div className="wrap w-full pb-8 pt-24">
         <p className="folio hero-fade !text-rose">{eyebrow}</p>
-        <h1 className="display hero-fade mt-4 max-w-[22ch] text-[clamp(2.2rem,5vw,4rem)] leading-[1.02]">{title}</h1>
-        {intro && <p className="hero-fade mt-5 max-w-2xl text-lg leading-relaxed text-cream/90">{intro}</p>}
+        <h1 className="display hero-fade mt-3 max-w-[34ch] text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1]">{title}</h1>
+        {intro && <p className="hero-fade mt-2 max-w-4xl text-base leading-relaxed text-cream/90">{intro}</p>}
       </div>
     </section>
   );

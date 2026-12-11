@@ -8,6 +8,23 @@ type Item = { src: string; alt: string; cat: string };
 export default function GalleryGrid({ items }: { items: Item[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const dlg = useRef<HTMLDialogElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const touched = useRef(0);
+
+  // Phones show a slider: it advances by itself, and waits a while after the visitor touches it.
+  useEffect(() => {
+    if (open !== null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setInterval(() => {
+      const u = list.current;
+      if (!u || window.innerWidth >= 768 || Date.now() - touched.current < 6000) return;
+      const slides = Array.from(u.children) as HTMLElement[];
+      const centre = (el: HTMLElement) => el.offsetLeft - slides[0].offsetLeft - (u.clientWidth - el.offsetWidth) / 2;
+      const atEnd = u.scrollLeft >= u.scrollWidth - u.clientWidth - 5;
+      const next = slides.find((el) => centre(el) > u.scrollLeft + 5);
+      u.scrollTo({ left: atEnd || !next ? 0 : centre(next), behavior: "smooth" });
+    }, 3000);
+    return () => window.clearInterval(t);
+  }, [open]);
 
   useEffect(() => {
     const d = dlg.current; if (!d) return;
@@ -27,12 +44,12 @@ export default function GalleryGrid({ items }: { items: Item[] }) {
 
   return (
     <>
-      <ul className="wrap grid grid-cols-2 items-start gap-4 pb-8 md:grid-cols-3 md:gap-5">
+      <ul ref={list} onTouchStart={() => { touched.current = Date.now(); }} onTouchEnd={() => { touched.current = Date.now(); }} className="wrap flex snap-x snap-mandatory items-start gap-4 overflow-x-auto pb-8 pt-3 [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:pt-0">
         {items.map((it, i) => (
-          <li key={it.src} className={`reveal ${i % 3 === 1 ? "md:mt-6" : i % 3 === 2 ? "md:mt-5" : ""}`}>
+          <li key={it.src} className={`${i < 3 ? "" : "reveal"} w-[82%] shrink-0 snap-center md:w-auto ${i % 3 === 1 ? "md:mt-6" : i % 3 === 2 ? "md:mt-5" : ""}`}>
             <button onClick={() => setOpen(i)} className="group block w-full text-left">
-              <div className={`relative overflow-hidden bg-cream-2 ${i % 2 ? "aspect-[4/5]" : "aspect-[3/4]"}`}>
-                <Image src={it.src} alt={it.alt} fill sizes="(max-width:768px) 50vw, 33vw" priority={i < 2} className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className={`gphoto relative overflow-hidden bg-cream-2 ${i % 2 ? "aspect-[4/5]" : "aspect-[3/4]"}`} style={{ "--d": `${(i % 3) * 0.18}s`, "--tilt": `${i % 2 ? 3 : -3}deg` } as React.CSSProperties}>
+                <Image src={it.src} alt={it.alt} fill sizes="(max-width:768px) 82vw, 33vw" priority={i < 3} quality={60} className="object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
               <span className="folio mt-3 flex justify-between text-ink-soft"><span>{String(i + 1).padStart(2, "0")}</span><span>{it.cat}</span></span>
             </button>

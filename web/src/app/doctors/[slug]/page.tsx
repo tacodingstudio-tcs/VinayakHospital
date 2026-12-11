@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,43 +22,59 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
   const dept = departments.find((x) => x.doctor === d.slug);
   const ld = { "@context": "https://schema.org", "@type": "Physician", name: d.name, medicalSpecialty: d.specialty, image: d.photo, description: d.bio };
 
+  const woman = d.specialty.startsWith("Gyn"); // same colours and icons as the doctors list
+  const colour = woman ? "#c2346b" : "#1f7a68";
+  const icons = woman ? ["🤰", "💗", "🌸"] : ["🧸", "🧒"];
+
   return (
-    <article>
+    <article style={{ "--c": colour } as React.CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <section className="wrap grid items-end gap-12 pt-[130px] pb-20 lg:grid-cols-[1.2fr_0.8fr]">
-        <div>
-          <Link href="/doctors" className="eyebrow">← All doctors</Link>
-          <h1 className="display mt-6 text-[clamp(1.9rem,3.6vw,3rem)]">{d.name}</h1>
-          <p className="mt-4 text-xl text-clay">{d.specialty} · {d.role}</p>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">{d.bio}</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay">Book an appointment</Link>
-            {dept && <Link href={`/departments/${dept.slug}`} className="btn btn-ghost">{dept.name}</Link>}
+      <section className="overflow-hidden pb-12 pt-[120px]" style={{ background: "linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, white), color-mix(in srgb, var(--c) 5%, #fff6ee))" }}>
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
+          <div className="reveal dstage">
+            <Link href="/doctors" className="eyebrow block">← All doctors</Link>
+            <span className="mt-4 inline-block w-fit rounded-full bg-[var(--c)] px-4 py-1.5 text-sm font-bold text-white">{d.specialty}</span>
+            <h1 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)] leading-tight">{d.name}</h1>
+            <p className="text-lg text-ink-soft">{d.role}</p>
+            <p className="dwords mt-4 max-w-xl text-lg leading-relaxed">
+              {d.bio.split(" ").map((w, k) => <Fragment key={k}><span style={{ animationDelay: `${0.35 + k * 0.045}s` }}>{w}</span>{" "}</Fragment>)}
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay dshine">Book with {d.name}</Link>
+              {dept && <Link href={`/departments/${dept.slug}`} className="btn btn-ghost">{dept.name}</Link>}
+            </div>
           </div>
-        </div>
-        <div className="img-frame relative aspect-[4/5] rounded-[28px]">
-          <Image src={d.photo} alt={d.name} fill priority sizes="(max-width:1024px) 90vw, 35vw" className="object-cover" />
+          <div className="reveal group relative mx-auto w-full max-w-md">
+            <span className="dblob absolute -inset-5 bg-[var(--c)] opacity-20" aria-hidden />
+            {icons.map((e, k) => (
+              <span key={e} className={`bob card absolute z-10 grid h-14 w-14 place-items-center !rounded-full text-2xl ${["-right-5 top-8", "-left-6 top-1/3", "-right-6 bottom-20"][k]}`} style={{ animationDelay: `${k * 0.8}s` }} aria-hidden>{e}</span>
+            ))}
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-xl">
+              <Image src={d.photo} alt={d.name} fill priority sizes="(max-width:1024px) 90vw, 35vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            </div>
+            <p className="card bob absolute -bottom-4 left-4 !rounded-2xl px-5 py-3 text-sm"><b className="display block text-2xl leading-tight text-[var(--c)]">{d.experience}</b>of experience</p>
+          </div>
         </div>
       </section>
 
-      <section className="bg-ink py-8 text-cream">
-        <div className="wrap grid gap-12 md:grid-cols-[0.6fr_1.4fr]">
-          <div><p className="eyebrow !text-rose reveal">Experience</p><p className="display reveal mt-3 text-6xl">{d.experience}</p></div>
-          <div>
-            <p className="eyebrow !text-rose reveal">Areas of care</p>
-            <ul className="mt-6 divide-y divide-cream/15 border-y border-cream/15">
-              {d.care.map((c, i) => (
-                <li key={c} className="reveal display flex gap-6 py-5 text-2xl md:text-3xl"><span className="text-cream/75">0{i + 1}</span>{c}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
+      <section className="wrap py-10" aria-labelledby="care-h">
+        <h2 id="care-h" className="display reveal text-center text-3xl md:text-4xl">Areas of care</h2>
+        <ul className="mx-auto mt-6 grid max-w-4xl gap-2 md:grid-cols-2">
+          {d.care.map((c, i) => (
+            <li key={c} className="reveal last:odd:md:col-span-2" style={{ "--d": `${i * 0.08}s` } as React.CSSProperties}>
+              <div className="hrow flex items-center gap-4 rounded-r-2xl py-3 pl-5 pr-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--c)] font-bold text-white">{i + 1}</span>
+                <span className="display text-xl">{c}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="wrap py-8">
-        <Link href={d.resource.href} className="reveal group block rounded-[28px] bg-cream-2 p-10 md:p-14">
-          <p className="eyebrow">{d.resource.label}</p>
-          <p className="display mt-4 text-[clamp(1.9rem,3.6vw,3rem)] transition-colors group-hover:text-clay">{d.resource.title} →</p>
+      <section className="wrap pb-10">
+        <Link href={d.resource.href} className="reveal group flex flex-wrap items-center justify-between gap-4 rounded-[2rem] bg-[var(--c)] px-7 py-6 text-white shadow-xl">
+          <span><span className="block text-sm font-bold uppercase tracking-widest text-white/80">{d.resource.label}</span><span className="display block text-2xl md:text-3xl">{d.resource.title}</span></span>
+          <span aria-hidden className="grid h-12 w-12 place-items-center rounded-full bg-white text-2xl text-[var(--c)] transition-transform group-hover:translate-x-2">→</span>
         </Link>
       </section>
     </article>

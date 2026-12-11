@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description: "A glimpse inside Vinayak Children & Maternity Hospital in Kodinar: maternity, newborn, pediatric, laboratory, NICU and emergency care.",
+  description: "A glimpse inside Vinayak Children & Maternity Hospital in Kodinar: maternity, newborn, pediatric and NICU care.",
   alternates: { canonical: "/gallery" },
 };
 
@@ -14,9 +14,7 @@ const items = [
   { src: "/img/newborn-care.jpeg", alt: "Newborn care", cat: "Newborn" },
   { src: "/img/doctor-profile.jpeg", alt: "Doctor consultation", cat: "Doctor" },
   { src: "/img/operation-theatre.jpeg", alt: "Operation theatre", cat: "Operation theatre" },
-  { src: "/img/Laboratory.jpg", alt: "Medical laboratory", cat: "Laboratory" },
   { src: "/img/child-checkup-2.jpeg", alt: "Child consultation", cat: "Consultation" },
-  { src: "/img/EMERGENCY.jpg", alt: "Emergency care", cat: "Emergency" },
 ];
 
 export default function Gallery() {

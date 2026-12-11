@@ -203,6 +203,196 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Off-screen or hidden-tab: freeze every scene animation (no visual change while it is on screen). */
 .s-paused *, .s-paused { animation-play-state: paused !important; }
+.s-wait svg * { animation-play-state: paused !important; }
+.s-wait .s-garden, .s-wait .s-hosp, .s-wait .s-char:not([data-i="0"]) { display: none; }
 
 .burst { animation: burst 2.8s ease-out infinite; }
 @keyframes burst { 0% { transform: scale(.2); opacity: 0; } 20% { opacity: 1; } 100% { transform: scale(1.15); opacity: 0; } }
+
+/* Gallery photos: staggered entrance, gentle float, lift and light sweep on hover. */
+.gphoto { border-radius: 1.5rem; box-shadow: 0 10px 30px -18px rgb(var(--ink-rgb) / 0.4); transition: opacity .8s var(--ease) var(--d), transform .8s var(--ease) var(--d), box-shadow .4s; animation: gfloat 5s ease-in-out var(--d) infinite alternate; }
+.js .reveal .gphoto { opacity: 0; transform: scale(.88) rotate(var(--tilt)); }
+.js .reveal.in .gphoto { opacity: 1; transform: none; }
+.js .reveal.in button:hover .gphoto, .js .reveal.in button:focus-visible .gphoto { transform: translateY(-10px) scale(1.02); box-shadow: 0 28px 45px -20px rgb(var(--ink-rgb) / 0.55); transition-delay: 0s; }
+.gphoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%); transform: translateX(-120%); pointer-events: none; }
+button:hover .gphoto::after { transform: translateX(120%); transition: transform .9s var(--ease); }
+@keyframes gfloat { from { translate: 0 0; } to { translate: 0 -8px; } }
+@media (prefers-reduced-motion: reduce) {
+  .gphoto, .js .reveal .gphoto { opacity: 1; transform: none; animation: none; transition: none; }
+  .gphoto::after { display: none; }
+}
+
+/* Pregnancy week cards: pop in one after another, lift and wobble on hover. */
+.wcard { color: var(--c); background: linear-gradient(160deg, #fff 35%, color-mix(in srgb, var(--c) 18%, #fff)); border: 1px solid color-mix(in srgb, var(--c) 25%, #fff); box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--c) 70%, transparent); }
+.wcard:hover, .wcard:focus-visible { color: #fff; background: var(--c); border-color: var(--c); }
+.wemoji { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.wcard:hover .wemoji { transform: scale(1.25) rotate(8deg); }
+.wcard { transition: opacity .5s var(--ease) var(--d), transform .5s cubic-bezier(.34, 1.56, .64, 1) var(--d), background-color .25s, color .25s, border-color .25s, box-shadow .3s; }
+.js .reveal .wcard { opacity: 0; transform: scale(.6); }
+.js .reveal.in .wcard { opacity: 1; transform: none; }
+.js .reveal.in .wcard:hover, .js .reveal.in .wcard:focus-visible { transform: translateY(-8px) rotate(-3deg) scale(1.06); box-shadow: 0 18px 30px -14px rgb(var(--ink-rgb) / 0.5); transition-delay: 0s; }
+.js .reveal.in .wcard:active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) { .wcard, .js .reveal .wcard { opacity: 1; transform: none; transition: none; } }
+
+/* Week detail cards: trimester accent bar, soft corner glow, tinted rows, gentle lift. */
+.wkc { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--c) 18%, #fff); background: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--c) 16%, #fff), #fff 45%); transition: transform .35s var(--ease), box-shadow .35s; }
+.wkc::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 35%, #fff)); }
+.wkc.in:hover, html:not(.js) .wkc:hover { transform: translateY(-6px); box-shadow: 0 24px 44px -22px color-mix(in srgb, var(--c) 70%, transparent); }
+.wkc-icon { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.wkc:hover .wkc-icon { transform: rotate(-8deg) scale(1.12); }
+.wkc-row { padding: .65rem .9rem; border-radius: 1rem; background: color-mix(in srgb, var(--c) 7%, #fff); transition: background-color .25s, transform .25s var(--ease); }
+.wkc-row:hover { background: color-mix(in srgb, var(--c) 15%, #fff); transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .wkc, .wkc-icon, .wkc-row { transition: none; } .wkc.in:hover, .wkc-row:hover, .wkc:hover .wkc-icon { transform: none; } }
+
+/* growth diary: a child hops along the three points of the curve */
+.hop { transform: translate(50px,120px); animation: hop 6s ease-in-out infinite; }
+@keyframes hop {
+  0%, 18% { transform: translate(50px,120px); opacity: 1; }
+  25% { transform: translate(130px,52px); }
+  32%, 50% { transform: translate(210px,76px); }
+  57% { transform: translate(290px,0); }
+  64%, 90% { transform: translate(370px,24px); opacity: 1; }
+  95% { transform: translate(370px,24px); opacity: 0; }
+  96% { transform: translate(50px,120px); opacity: 0; }
+  100% { transform: translate(50px,120px); opacity: 1; }
+}
+.hop-a { animation: hopA 6s step-end infinite; }
+.hop-b { opacity: 0; animation: hopB 6s step-end infinite; }
+.hop-c { opacity: 0; animation: hopC 6s step-end infinite; }
+@keyframes hopA { 0% { opacity: 1; } 25% { opacity: 0; } 96% { opacity: 1; } }
+@keyframes hopB { 0% { opacity: 0; } 25% { opacity: 1; } 57% { opacity: 0; } }
+@keyframes hopC { 0% { opacity: 0; } 57% { opacity: 1; } 96% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hop, .hop-a, .hop-b, .hop-c { animation: none; } }
+
+/* link rows: a tint sweeps in from the left, the accent bar thickens and the arrow fills (colour from --c) */
+.hrow { position: relative; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 16%, white), color-mix(in srgb, var(--c) 3%, white)) no-repeat left / 0% 100%; transition: background-size .45s var(--ease), transform .3s var(--ease), box-shadow .3s; }
+.hrow::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 4px; background: var(--c); transition: width .3s var(--ease); }
+.hrow-go { display: grid; place-items: center; flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 999px; color: var(--c); transition: background .3s, color .3s, transform .3s var(--ease); }
+.hrow:hover, .hrow:focus-visible { background-size: 100% 100%; transform: translateX(6px); box-shadow: 0 12px 24px -16px color-mix(in srgb, var(--c) 70%, transparent); }
+.hrow:hover::before, .hrow:focus-visible::before { width: 7px; }
+.hrow:hover .hrow-go, .hrow:focus-visible .hrow-go { background: var(--c); color: #fff; transform: translateX(3px); }
+.hlift { transition: transform .3s var(--ease), box-shadow .3s; }
+.hlift:hover { transform: translateY(-6px); box-shadow: 0 22px 44px -22px color-mix(in srgb, var(--c) 65%, transparent); }
+@media (prefers-reduced-motion: reduce) { .hrow, .hrow::before, .hrow-go, .hlift { transition: none; } .hrow:hover, .hlift:hover { transform: none; } }
+
+/* areas-of-care chips on the doctors page */
+.dchip { border-radius: 999px; padding: .5rem 1rem; font-size: .95rem; background: #fff; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); transition: background .25s, color .25s, transform .25s var(--ease); }
+.dchip:hover { background: var(--c); color: #fff; transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .dchip { transition: none; } .dchip:hover { transform: none; } }
+
+/* doctors page motion: text arrives line by line, chips pop in, a soft shape morphs behind each photo */
+.js .dstage { transform: none; }
+.js .dstage:not(.in) > * { opacity: 0; }
+.js .dstage.in > * { animation: drise .7s var(--ease) backwards; }
+.js .dstage.in > :nth-child(2) { animation-delay: .1s; } .js .dstage.in > :nth-child(3) { animation-delay: .18s; }
+.js .dstage.in > :nth-child(4) { animation-delay: .28s; } .js .dstage.in > :nth-child(5) { animation-delay: .38s; }
+.js .dstage.in > :nth-child(n+6) { animation-delay: .6s; }
+.js .dstage:not(.in) .dchip { opacity: 0; }
+.js .dstage.in .dchip { animation: dpop .5s var(--ease) backwards; }
+@keyframes drise { from { opacity: 0; transform: translateX(40px); } }
+@keyframes dpop { from { opacity: 0; transform: scale(.5); } }
+.dblob { border-radius: 42% 58% 55% 45% / 45% 45% 55% 55%; animation: dblob 9s ease-in-out infinite alternate; }
+@keyframes dblob { 50% { border-radius: 60% 40% 38% 62% / 55% 60% 40% 45%; transform: rotate(5deg); } to { border-radius: 45% 55% 62% 38% / 60% 40% 60% 40%; transform: rotate(-4deg) scale(1.03); } }
+.dshine { position: relative; overflow: hidden; }
+.dshine::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent); transform: skewX(-20deg); animation: dshine 3.5s ease-in-out infinite; }
+@keyframes dshine { 0%, 60% { left: -40%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .js .dstage:not(.in) > *, .js .dstage:not(.in) .dchip { opacity: 1; } .js .dstage.in > *, .js .dstage.in .dchip, .dblob, .dshine::after { animation: none; } }
+
+/* doctor biography appears word by word, each lighting up in the accent colour before settling */
+.js .dstage.in > .dwords { animation: none; }
+.dwords span { display: inline-block; }
+.js .dstage:not(.in) .dwords span { opacity: 0; }
+.js .dstage.in .dwords span { animation: dword .6s var(--ease) backwards; }
+@keyframes dword { 0% { opacity: 0; transform: translateY(12px); filter: blur(4px); color: var(--c); } 60% { opacity: 1; transform: none; filter: none; color: var(--c); } }
+@media (prefers-reduced-motion: reduce) { .js .dstage:not(.in) .dwords span { opacity: 1; } .js .dstage.in .dwords span { animation: none; } }
+
+/* about page: the "moments" stage */
+.mom-glow { background: radial-gradient(circle, rgb(194 52 107 / .55), transparent 65%); animation: momGlow 1.6s ease-in-out infinite; }
+@keyframes momGlow { 0%, 100% { opacity: .55; scale: 1; } 20% { opacity: 1; scale: 1.12; } }
+.mom-beat { opacity: .45; stroke-dasharray: 35 65; animation: momBeat 3.2s linear infinite; }
+@keyframes momBeat { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.mom-line { animation: momLine 3.2s var(--ease) both; text-shadow: 0 4px 30px rgb(0 0 0 / .6); }
+@keyframes momLine { 0% { opacity: 0; transform: scale(1.35); filter: blur(14px); } 18% { opacity: 1; transform: none; filter: none; } 90% { opacity: 1; filter: none; } 100% { opacity: .15; transform: scale(.96); } }
+.mom-icon { animation: momIcon .8s var(--ease) both; }
+@keyframes momIcon { from { opacity: 0; transform: translateY(30px) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .mom-glow, .mom-beat, .mom-line, .mom-icon { animation: none; } }
+
+/* about page: expanding care panels (desktop only; phones show every panel in full) */
+@media (min-width: 1024px) {
+  .cj-item { flex: 1 1 0; transition: flex-grow .6s var(--ease), transform .9s var(--ease); }
+  .cj:not(:hover):not(:focus-within) .cj-item:first-child, .cj-item:hover, .cj-item:focus-within { flex-grow: 2.8; }
+  .cj-more { max-height: 0; opacity: 0; overflow: hidden; width: 330px; transition: max-height .6s var(--ease), opacity .3s; }
+  .cj:not(:hover):not(:focus-within) .cj-item:first-child .cj-more, .cj-item:hover .cj-more, .cj-item:focus-within .cj-more { max-height: 260px; opacity: 1; transition-delay: .15s; }
+}
+@media (prefers-reduced-motion: reduce) { .cj-item, .cj-more { transition: none; } }
+
+
+/* dark bands flow into the page with a curve at the top and bottom instead of a hard edge */
+.waved::before, .waved::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 38px; background: var(--cream); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V14C1200 44 960 40 720 22S240-2 0 30Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1440V14C1200 44 960 40 720 22S240-2 0 30Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.waved::before { top: -1px; }
+.waved::after { bottom: -1px; transform: scale(-1); }
+
+/* about page: a heartbeat thread carries the eye from one section to the next */
+.thread { position: relative; display: grid; place-items: center; height: 44px; }
+.thread::before { content: ""; position: absolute; top: 2px; bottom: 2px; left: 50%; border-left: 2px dashed rgb(31 122 104 / .4); }
+.thread span { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: #fff; color: #c2562b; box-shadow: 0 6px 18px -8px rgb(var(--ink-rgb) / .45); animation: threadBeat 1.6s ease-in-out infinite; }
+@keyframes threadBeat { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.22); } }
+.mom-warm { background: radial-gradient(circle, rgb(255 201 163 / .3), transparent 65%); }
+@media (prefers-reduced-motion: reduce) { .thread span { animation: none; } }
+
+/* promise headline: a hand-drawn stroke sweeps under each key word once it scrolls into view */
+.prom em { font-style: normal; color: #ffc9a3; white-space: nowrap; padding-bottom: .12em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M2 7C25 2 60 2 98 5' fill='none' stroke='%23ffc9a3' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom / 100% .28em; }
+.prom.on.in > span, html:not(.js) .prom.on > span { animation: promIn .8s var(--ease) backwards; }
+.prom.on > span:nth-child(2) { animation-delay: .2s; } .prom.on > span:nth-child(3) { animation-delay: .4s; } .prom.on > span:nth-child(4) { animation-delay: .7s; }
+@keyframes promIn { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+.prom.on.in em { animation: promLine .8s var(--ease) .6s backwards; }
+@keyframes promLine { from { background-size: 0% .28em; } }
+.prom-heart { display: inline-block; animation: threadBeat 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .prom.on.in > span, .prom.on.in em, .prom-heart { animation: none; } }
+
+/* the promise headline must never sit shifted down while waiting for its entrance */
+.js .prom.reveal { transform: none; }
+
+/* free-tools journey path on the home page */
+.tpath { background: linear-gradient(180deg, #e8504a 0%, #4a3fc0 55%, #176553 100%); border-radius: 99px; opacity: .3; }
+@media (min-width: 1024px) { .tpath { background: linear-gradient(90deg, #e8504a 0%, #4a3fc0 55%, #176553 100%); } }
+.tbob { display: block; animation: tbob 3s ease-in-out infinite; }
+@keyframes tbob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@media (prefers-reduced-motion: reduce) { .tbob { animation: none; } }
+
+.rface { animation: rface .45s ease-out; }
+@keyframes rface { from { transform: scale(.5) rotate(-20deg); } 70% { transform: scale(1.15) rotate(6deg); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rface { animation: none; } }
+
+.ticker:hover .marquee, .ticker:focus-within .marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ticker .marquee { animation: none; } }
+
+/* phones: keep the story's bottom controls above the emergency / book bar */
+@media (max-width: 639px) { .s-pin .story-cards { margin-bottom: 68px; } }
+.ecall { animation: threadBeat 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ecall { animation: none; } }
+
+/* Phones: anything scrolled or tabbed into view stops above the fixed Emergency / Book bar. */
+@media (max-width: 639px) { html { scroll-padding-bottom: 84px; } }
+
+/* The story fills the screen below the contact strip (two lines on narrow screens). */
+.s-pin { height: calc(100svh - 32px); }
+
+/* Jumps and keyboard focus also stop below the fixed contact strip and header. */
+html { scroll-padding-top: 112px; }
+@media (max-width: 767px) { html { scroll-padding-top: 76px; } }
+
+/* Phones: page buttons share one width and height, and the main (solid) action stands out. */
+@media (max-width: 639px) {
+  main .btn { width: 100%; justify-content: center; text-align: center; min-height: 48px; }
+  main .btn-clay { min-height: 54px; box-shadow: 0 10px 22px -8px rgba(168, 47, 28, 0.6); }
+}
+
+/* One system: one section heading, one card heading. */
+.h-sec { font-size: clamp(1.8rem, 3.4vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
+.h-card { font-size: 1.5rem; line-height: 1.15; }

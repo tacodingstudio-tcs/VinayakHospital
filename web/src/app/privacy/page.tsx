@@ -1,3 +1,4 @@
+import EmailLink from "@/components/EmailLink";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import { site } from "@/content/site";
@@ -33,7 +34,7 @@ export default function Privacy() {
         <section className="border-t border-ink/15 py-8">
           <h2 className="display text-2xl"><span className="text-clay">{String(sections.length + 1).padStart(2, "0")}</span> &nbsp;Contact us</h2>
           <p className="mt-4 text-ink-soft">If you have any questions regarding this Privacy Policy or your personal information, please contact us.</p>
-          <address className="mt-4 not-italic">{site.name}<br />{site.address}<br /><a href={`tel:${site.tel}`} className="underline">{site.phone}</a><br /><a href={`mailto:${site.email}`} className="underline">{site.email}</a></address>
+          <address className="mt-4 not-italic">{site.name}<br />{site.address}<br /><a href={`tel:${site.tel}`} className="underline">{site.phone}</a><br /><EmailLink className="underline" /></address>
         </section>
       </div>
     </>

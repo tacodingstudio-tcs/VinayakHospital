@@ -109,8 +109,10 @@ export default function Story() {
     const live = (k: number) => { chars.forEach((g, n) => g.toggleAttribute("data-off", n !== k)); caps.forEach((c, n) => { c.style.pointerEvents = n === k ? "auto" : "none"; if (n === k) c.removeAttribute("inert"); else c.setAttribute("inert", ""); }); };
     live(0);
 
+    // first-chapter colours, applied at once so the waiting scene looks right
+    gsap.set(qa(".s-sil"), { fill: CH[0].sil }); gsap.set(qa(".s-tree"), { fill: CH[0].tree }); gsap.set(qa(".s-treestroke"), { stroke: CH[0].tree });
     const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    const start = () => mm.add("(prefers-reduced-motion: no-preference)", () => {
       const stops = [q(".s-stop0"), q(".s-stop1")];
       const orb = q(".s-orb"), orbFill = q(".s-orb-c"), back = q(".s-back"), front = q(".s-front");
       const stars = q(".s-stars"), clouds = q(".s-clouds"), backG = q(".s-backg"), frontG = q(".s-frontg"), midG = q(".s-midg"), hero = q(".s-hero");
@@ -179,7 +181,16 @@ export default function Story() {
       }, AUTO_MS);
       return () => { window.clearInterval(timer); io.disconnect(); document.removeEventListener("visibilitychange", sync); tl.kill(); };
     }, el);
-    return () => { mm.revert(); snd.current?.dispose(); snd.current = null; };
+
+    // Keep the first screen light: the scene starts moving on the first touch, scroll or mouse move, or shortly after load.
+    const evs = ["pointerdown", "pointermove", "wheel", "touchstart", "keydown", "scroll"];
+    let timer = 0, begun = false;
+    const stopWaiting = () => { window.clearTimeout(timer); window.removeEventListener("load", arm); evs.forEach((n) => window.removeEventListener(n, begin)); };
+    function begin() { if (begun) return; begun = true; stopWaiting(); el!.classList.remove("s-wait"); start(); }
+    function arm() { timer = window.setTimeout(begin, 5000); }
+    evs.forEach((n) => window.addEventListener(n, begin, { passive: true }));
+    if (document.readyState === "complete") arm(); else window.addEventListener("load", arm);
+    return () => { stopWaiting(); mm.revert(); snd.current?.dispose(); snd.current = null; };
   }, []);
 
   // Sounds follow the picture: each cue fires from the animation it belongs to (heartbeat pulse, footsteps, kicks, tears...).
@@ -211,8 +222,8 @@ export default function Story() {
   const ctl = "s-ctl grid h-11 w-11 place-items-center rounded-full bg-ink/65 text-white backdrop-blur transition-transform hover:scale-105 sm:h-auto sm:w-auto sm:grid-flow-col sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm sm:font-bold";
 
   return (
-    <section ref={root} id="story-start" aria-label="A family's story, in six chapters">
-      <div className="s-pin relative overflow-hidden bg-ink text-white" style={{ height: "100svh", minHeight: 600 }}>
+    <section ref={root} id="story-start" className="s-wait" aria-label="A family's story, in six chapters">
+      <div className="s-pin relative overflow-hidden bg-ink text-white" style={{ minHeight: 600 }}>
         <svg className="absolute inset-x-0 -top-[19%] h-[119%] w-full md:inset-0 md:top-0 md:h-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden focusable="false">
           <defs>
             <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop className="s-stop0" offset="0" stopColor={CH[0].sky[0]} /><stop className="s-stop1" offset="1" stopColor={CH[0].sky[1]} /></linearGradient>
@@ -222,7 +233,7 @@ export default function Story() {
           </defs>
           <rect width="1600" height="900" fill="url(#skyG)" />
           <g className="s-stars">{STARS.map((s, i) => <circle key={i} className="tw" cx={s.x} cy={s.y} r={s.r} fill="#fff" style={{ animationDelay: `${s.d}s` }} />)}</g>
-          <g className="s-orb"><g className="spin" opacity=".28">{Array.from({ length: 14 }, (_, i) => <polygon key={i} points="0,-340 14,0 -14,0" fill="#fff" transform={`rotate(${(360 / 14) * i})`} />)}</g><circle r="260" fill="url(#orbG)" /><circle className="s-orb-c" r="62" fill={CH[0].orb.fill} /></g>
+          <g className="s-orb" transform={`translate(${CH[0].orb.x},${CH[0].orb.y}) scale(${CH[0].orb.s})`}><g className="spin" opacity=".28">{Array.from({ length: 14 }, (_, i) => <polygon key={i} points="0,-340 14,0 -14,0" fill="#fff" transform={`rotate(${(360 / 14) * i})`} />)}</g><circle r="260" fill="url(#orbG)" /><circle className="s-orb-c" r="62" fill={CH[0].orb.fill} /></g>
           <g className="s-rb" fill="none" strokeWidth="13" opacity="0">{["#ff6b6b", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#9775fa"].map((c, i) => <path key={c} d={`M${800 - (400 - i * 14)},720 A${400 - i * 14},${400 - i * 14} 0 0 1 ${800 + (400 - i * 14)},720`} stroke={c} strokeOpacity=".6" />)}</g>
           <g className="s-clouds" opacity="0">
             {[[300, 190, 1], [1180, 140, 0.8], [1400, 300, 0.65]].map(([x, y, sc], i) => (
@@ -309,10 +320,10 @@ export default function Story() {
         <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/45 to-transparent" aria-hidden />
 
         {/* Opening headline: fades as the story begins */}
-        <div className="s-hero pointer-events-none absolute inset-x-0 top-[92px] px-5 text-center md:top-[96px]">
-          <p className="folio hero-fade !text-rose">Vinayak Children &amp; Maternity Hospital · Kodinar</p>
-          <h1 className="display mx-auto mt-4 max-w-[14ch] text-[clamp(1.9rem,6.2vw,6rem)] leading-[0.98] text-white">Every life begins with a <em className="text-rose">heartbeat.</em></h1>
-          <p className="hero-fade mt-4 text-sm text-white/85">Sit back, the story plays by itself ↓</p>
+        <div className="s-hero pointer-events-none absolute inset-x-0 top-[112px] px-5 text-center max-sm:top-[88px] md:top-[118px]">
+          <p className="folio hero-fade !text-rose max-sm:!hidden">Vinayak Children &amp; Maternity Hospital · Kodinar</p>
+          <h1 className="display mx-auto mt-4 max-w-[14ch] text-[clamp(1.9rem,6.2vw,6rem)] leading-[0.98] text-white max-sm:text-[2.4rem]">Every life begins with a <em className="text-rose">heartbeat.</em></h1>
+          <p className="hero-fade mt-4 text-sm text-white/85 max-sm:hidden">Sit back, the story plays by itself ↓</p>
         </div>
 
         {/* Chapter captions */}
@@ -340,7 +351,7 @@ export default function Story() {
 
         {hint && !soundOn && <p className="story-cards pointer-events-none max-md:hidden absolute bottom-[112px] right-3 z-10 animate-pulse md:bottom-[70px] rounded-full bg-white px-4 py-2 text-sm font-bold text-ink shadow-lg md:right-6" role="status">Tap anywhere for sound ♪</p>}
         {/* Controls: auto-play and sound */}
-        <div className="story-cards absolute bottom-16 right-3 z-10 flex gap-2 md:bottom-4 md:right-6">
+        <div className="story-cards absolute bottom-16 right-3 z-10 flex gap-2 max-sm:bottom-[272px] md:bottom-4 md:right-6">
           <button className={ctl} aria-pressed={auto} aria-label={auto ? "Pause the story" : "Play the story"} onClick={() => { autoRef.current = !auto; setAuto(!auto); }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden>{auto ? <><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></> : <path d="M7 5l12 7-12 7z" />}</svg>
             <span className="hidden sm:inline">{auto ? "Pause" : "Play"}</span>

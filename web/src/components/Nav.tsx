@@ -17,6 +17,14 @@ export default function Nav() {
 
   useEffect(() => { setOpen(false); setRes(false); }, [path]);
 
+  // Phones: the contact strip slides away after scrolling, to give the page more room.
+  const [down, setDown] = useState(false);
+  useEffect(() => {
+    const on = () => setDown(window.scrollY > 120);
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [path]);
+
   // Resources dropdown: close on outside click or Escape.
   useEffect(() => {
     if (!res) return;
@@ -49,13 +57,23 @@ export default function Nav() {
 
   return (
     <>
-      <header className="fixed inset-x-3 top-3 z-50 mx-auto max-w-[1280px] min-[1500px]:max-w-[1480px]">
-        <div className="flex h-14 items-center justify-between gap-3 rounded-full bg-white/90 pl-4 pr-2 shadow-[0_10px_40px_-12px_rgba(34,32,74,.45)] backdrop-blur-md">
-          <Link href="/" className="flex min-w-0 shrink items-center gap-2.5">
-            <Image src="/img/logo.png" alt="" width={34} height={34} className="h-[34px] w-[34px] object-contain" priority />
-            <span className="leading-tight">
-              <span className="display block whitespace-nowrap text-[12.5px] font-bold text-ink min-[380px]:text-[14px] sm:text-[19px]">Vinayak Children &amp; Maternity</span>
-              <span className="block text-[12px] font-medium tracking-[0.3em] text-[#c2185b] sm:text-[14px]">Hospital</span>
+      {/* Wider screens: the same details once, standing still */}
+      <div className={`fixed inset-x-0 top-0 z-50 hidden h-8 items-center justify-center gap-8 bg-gradient-to-r from-[#7A1550] via-[#a82f1c] to-[#7A1550] text-sm text-white transition-all duration-300 md:flex ${down ? "invisible -translate-y-full" : ""}`}>
+        <span><b className="text-[#ffe0b8]">OPD hours:</b> {site.opd}</span>
+        <span><b className="text-[#ffe0b8]">Emergency:</b> {site.emergency}</span>
+        <a href={`tel:${site.tel}`} className="font-bold underline underline-offset-2">{site.phone}</a>
+      </div>
+
+      <header className={`fixed inset-x-3 z-50 mx-auto max-w-[1280px] transition-[top] duration-300 min-[1500px]:max-w-[1480px] ${down ? "top-2" : "top-10 md:top-11"}`}>
+        <div className={`flex items-center justify-between gap-3 rounded-full transition-[height] duration-300 ${down ? "h-14 md:h-12" : "h-14"} bg-white/90 pl-4 pr-2 shadow-[0_10px_40px_-12px_rgba(34,32,74,.45)] backdrop-blur-md`}>
+          <Link href="/" className="group -ml-2.5 flex min-w-0 shrink items-center gap-2.5">
+            {/* the artwork has a wide empty margin, so it is scaled up inside the circle */}
+            <span className={`${down ? "h-[50px] w-[50px] md:h-10 md:w-10" : "h-[50px] w-[50px]"} grid shrink-0 place-items-center overflow-hidden rounded-full bg-white shadow-md ring-2 ring-[#1f9140]/30 transition-all duration-300 group-hover:scale-105`}>
+              <Image src="/img/logo.png" alt="" width={100} height={100} className="h-full w-full scale-[1.3] object-contain" priority />
+            </span>
+            <span className="leading-none">
+              <span className="display block whitespace-nowrap text-[19px] font-bold tracking-tight text-[#b3201f] sm:text-[25px]">Vinayak</span>
+              <span className="mt-1 block whitespace-nowrap text-[7.5px] font-extrabold uppercase tracking-[0.04em] text-ink min-[360px]:text-[8.5px] min-[360px]:tracking-[0.08em] min-[380px]:text-[9.5px] sm:text-[10.5px] sm:tracking-[0.12em]">Children &amp; Maternity <span className="text-[#1f7a36]">Hospital</span></span>
             </span>
           </Link>
 
@@ -88,13 +106,14 @@ export default function Nav() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <a href={`tel:${site.tel}`} className="hidden h-10 items-center gap-2 rounded-full bg-clay/10 px-3 text-sm font-bold text-clay min-[1500px]:flex" aria-label={`Emergency, call ${site.phone}`}><span className="h-2 w-2 animate-pulse rounded-full bg-clay" aria-hidden />24/7 Emergency</a>
+            <a href={`tel:${site.tel}`} className={`h-9 items-center gap-2 rounded-full bg-[#c4161c] px-3 text-sm font-bold text-white ${down ? "hidden sm:flex" : "hidden"}`} aria-label={`Emergency, call ${site.phone}`}><span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden />24/7</a>
             <Link href="/contact" className="btn btn-clay !hidden shrink-0 !px-4 !py-2.5 sm:!inline-flex sm:!px-5"><span className="xl:hidden">Book</span><span className="hidden whitespace-nowrap xl:inline">Book Appointment</span></Link>
             <button ref={btn} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="menu" className="flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-cream transition-transform hover:scale-105 xl:hidden">
               {open ? "Close" : "Menu"}
             </button>
           </div>
         </div>
+
       </header>
 
       {/* Small screens: full-screen menu */}
@@ -102,7 +121,7 @@ export default function Nav() {
         id="menu" ref={panel} role="dialog" aria-modal="true" aria-label="Menu" aria-hidden={!open}
         // @ts-expect-error inert is valid HTML
         inert={!open ? "" : undefined}
-        className={`fixed inset-0 z-40 overflow-y-auto bg-gradient-to-b from-[#14123f] to-[#3a2f7c] pt-24 text-cream transition-[clip-path] duration-[850ms] ease-[cubic-bezier(.76,0,.24,1)] xl:hidden ${open ? "[clip-path:circle(150%_at_100%_0)]" : "[clip-path:circle(0%_at_100%_0)]"}`}
+        className={`fixed inset-0 z-40 overflow-y-auto bg-gradient-to-b from-[#14123f] to-[#3a2f7c] pt-32 text-cream transition-[clip-path] duration-[850ms] ease-[cubic-bezier(.76,0,.24,1)] xl:hidden ${open ? "[clip-path:circle(150%_at_100%_0)]" : "[clip-path:circle(0%_at_100%_0)]"}`}
       >
         <div className="wrap grid gap-10 pb-12 md:grid-cols-[1.4fr_1fr]">
           <nav aria-label="Menu">

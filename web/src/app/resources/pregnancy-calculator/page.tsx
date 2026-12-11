@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return (<><PageHero image="/img/pregnancy-journey.jpg" eyebrow="Pregnancy" title={<>When might your little one <em className="text-clay">arrive?</em></>} /><Calculator /></>);
+  return (<div className="flex min-h-svh flex-col"><PageHero image="/img/pregnancy-journey.jpg" eyebrow="Pregnancy" title={<>When might your little one <em className="text-clay">arrive?</em></>} /><Calculator /></div>);
 }

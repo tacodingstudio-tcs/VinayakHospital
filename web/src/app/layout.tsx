@@ -6,6 +6,7 @@ import Motion from "@/components/Motion";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import QuickCalc from "@/components/QuickCalc";
+import ActionBar from "@/components/ActionBar";
 
 // Display face (variable name kept so existing CSS keeps working).
 const fraunces = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
@@ -43,9 +44,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">Skip to content</a>
         <Motion />
         <Nav />
-        <main id="main">{children}</main>
+        <main id="main" className="pt-8">{children}</main>
         <Footer />
         <QuickCalc />
+        <ActionBar />
       </body>
     </html>
   );

@@ -22,9 +22,18 @@ export default function Page() {
       <PageHero image="/img/child-checkup-1.jpeg" eyebrow="Child health" title={<>Watch them <em className="text-clay">grow.</em></>} intro="Record measurements after each check-up and see them on a simple chart." />
       <GrowthTracker />
       <section className="wrap pb-8" aria-labelledby="gi-h">
-        <h2 id="gi-h" className="display text-2xl md:text-3xl">Good to know about baby growth</h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {info.map(([t, d]) => <div key={t} className="card p-4"><h3 className="display text-lg">{t}</h3><p className="mt-1 text-[15px] text-ink-soft">{d}</p></div>)}
+        <h2 id="gi-h" className="display h-sec">Good to know about baby growth</h2>
+        <div className="mt-3 grid items-start gap-x-10 md:grid-cols-2">
+          {info.map(([t, d], i) => (
+            <details key={t} className="group border-b border-ink/10">
+              <summary className="flex cursor-pointer list-none items-center gap-3 py-3.5 font-semibold [&::-webkit-details-marker]:hidden">
+                <span className="text-xl" aria-hidden>{["🌱", "📏", "🧮", "📈", "🍼", "🩺"][i]}</span>
+                <span className="flex-1">{t}</span>
+                <span className="text-2xl leading-none text-[#1f7a68] transition-transform group-open:rotate-45" aria-hidden>+</span>
+              </summary>
+              <p className="pb-4 pl-9 text-[15px] text-ink-soft">{d}</p>
+            </details>
+          ))}
         </div>
       </section>
     </>
