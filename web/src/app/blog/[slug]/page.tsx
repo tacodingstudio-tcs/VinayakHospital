@@ -25,7 +25,7 @@ export default async function Post({ params }: { params: { slug: string } }) {
         <h1 className="display mt-4 text-[clamp(1.9rem,3.6vw,3rem)]">{p.title}</h1>
         <p className="mt-6 text-xl text-ink-soft">{p.summary}</p>
       </div>
-      <div className="wrap mt-12 max-w-5xl"><div className="img-frame relative aspect-[16/8] rounded-[28px] bg-cream-2"><Image src={cover(p.coverImage)} alt="" fill priority sizes="(max-width:1024px) 100vw, 1000px" className="object-cover" /><span className="absolute bottom-3 right-3 rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Illustration</span></div></div>
+      <div className="wrap mt-12 max-w-5xl"><div className="img-frame relative aspect-[16/8] rounded-[28px] bg-cream-2"><Image src={cover(p.coverImage)} alt="" fill priority sizes="(max-width:1024px) 100vw, 1000px" className="object-cover" /></div></div>
       <div className="wrap mt-12 max-w-3xl space-y-6 text-lg leading-relaxed">
         {paras.map((t, i) => <p key={i}>{t}</p>)}
         <p className="rounded-2xl bg-cream-2 p-6 text-sm text-ink-soft">General information only, not medical advice. Please speak to your doctor about your own situation.</p>

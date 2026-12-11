@@ -17,7 +17,7 @@ export default async function Blog({ searchParams }: { searchParams: { category?
   const posts = cat ? all.filter((p) => p.category === cat) : all;
   return (
     <>
-      <PageHero image="/img/newborn-care.jpeg" eyebrow="Health library" title={<>Read, learn, <em className="text-clay">ask.</em></>} intro="Practical articles from our team. General information, not a substitute for a consultation." />
+      <PageHero image="/img/newborn-care.jpeg" eyebrow="Health library" title={<>Read, learn, <em className="text-clay">ask.</em></>} />
       <div className="wrap pb-8">
         {cats.length > 1 && (
           <nav aria-label="Categories" className="mb-6 flex flex-wrap gap-2">
@@ -30,7 +30,7 @@ export default async function Blog({ searchParams }: { searchParams: { category?
             {posts.map((p, i) => (
               <li key={p.slug} className={`reveal ${i === 0 && posts.length > 2 ? "lg:col-span-2" : ""}`}>
                 <Link href={`/blog/${p.slug}`} className="group block">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-cream-2"><Image src={cover(p.coverImage)} alt="" fill priority={i < 2} sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 640px" className="object-cover" /><span className="absolute bottom-2 right-2 rounded-full bg-ink/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Illustration</span></div>
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-cream-2"><Image src={cover(p.coverImage)} alt="" fill priority={i < 2} sizes="(max-width:768px) 100vw, (max-width:1280px) 50vw, 640px" className="object-cover" /></div>
                   <p className="eyebrow mt-5">{p.category} · {new Date(p.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>
                   <h2 className="display mt-2 text-3xl transition-colors group-hover:text-clay">{p.title}</h2>
                   <p className="mt-3 text-ink-soft">{p.summary}</p>

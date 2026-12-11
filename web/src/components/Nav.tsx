@@ -106,7 +106,7 @@ export default function Nav() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <a href={`tel:${site.tel}`} className={`h-9 items-center gap-2 rounded-full bg-[#c4161c] px-3 text-sm font-bold text-white ${down ? "hidden sm:flex" : "hidden"}`} aria-label={`Emergency, call ${site.phone}`}><span className="h-2 w-2 animate-pulse rounded-full bg-white" aria-hidden />24/7</a>
+            <a href={`tel:${site.tel}`} className={`h-9 items-center gap-2 rounded-full bg-[#c4161c] px-3 text-sm font-bold text-white hidden sm:flex`} aria-label={`Emergency, call ${site.phone}`}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z" /></svg>Emergency</a>
             <Link href="/contact" className="btn btn-clay !hidden shrink-0 !px-4 !py-2.5 sm:!inline-flex sm:!px-5"><span className="xl:hidden">Book</span><span className="hidden whitespace-nowrap xl:inline">Book Appointment</span></Link>
             <button ref={btn} onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="menu" className="flex h-10 items-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-cream transition-transform hover:scale-105 xl:hidden">
               {open ? "Close" : "Menu"}
