@@ -30,7 +30,11 @@ const jsonLd = {
   address: { "@type": "PostalAddress", streetAddress: "Nagarpalika Stadium Road, Chara Japa", addressLocality: "Kodinar", postalCode: "362720", addressCountry: "IN" },
   geo: { "@type": "GeoCoordinates", latitude: 20.7903431, longitude: 70.7058077 },
   medicalSpecialty: ["Pediatric", "Gynecologic", "Obstetric"],
-  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:30", closes: "19:00" }],
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "09:30", closes: "13:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "16:30", closes: "19:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "09:30", closes: "13:00" },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

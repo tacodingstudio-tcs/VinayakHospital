@@ -20,5 +20,5 @@ export type Week = {
 export type Article = { id: string; slug: string; title: string; category: string; excerpt: string; content: string };
 export type WhCategory = { id: string; title: string; description: string; icon: string; isBridge: boolean; bridgeLinks: { label: string; url: string }[]; articles: Article[] };
 export type BagCategory = { key: string; title: string; note: string | null; items: { id: string; label: string; helperText: string | null; optional: boolean }[] };
-export type Vaccine = { id: string; name: string; ageGroup: string; timingLabel: string; timingInDays: number; description: string };
+export type Vaccine = { id: string; name: string; ageGroup: string; timingLabel: string; timingInDays: number; description: string; items?: string[] };
 export type MilestoneGroup = { id: string; label: string; minAgeMonths: number; maxAgeMonths: number; milestones: { id: string; category: string; title: string }[] };

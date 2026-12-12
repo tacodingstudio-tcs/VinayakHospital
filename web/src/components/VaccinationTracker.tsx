@@ -46,7 +46,7 @@ export default function VaccinationTracker({ schedule }: { schedule: Vaccine[] }
       <ol className="divide-y divide-ink/10 border-y border-ink/10">
         {rows.map(({ v, due, given, status }) => (
           <li key={v.id} className="grid gap-3 py-6 md:grid-cols-[1.2fr_1fr_auto] md:items-center">
-            <div><p className="display text-2xl">{v.name}</p><p className="text-sm text-ink-soft">{v.timingLabel} · around {fmt(due)}</p></div>
+            <div><p className="display text-2xl">{v.timingLabel}</p><p className="text-sm text-ink-soft">{(v.items ?? []).join(" · ")}</p><p className="text-sm text-ink-soft">Around {fmt(due)}</p></div>
             <p className={`text-sm font-semibold ${given ? "text-sage" : status.startsWith("Due") ? "text-clay-dark" : "text-ink-soft"}`}>{status}{given ? ` · ${fmt(new Date(`${given}T00:00:00`))}` : ""}</p>
             {given
               ? <button className="btn btn-ghost !py-2" onClick={() => setS((p) => p && ({ ...p, given: Object.fromEntries(Object.entries(p.given).filter(([k]) => k !== v.id)) }))}>Undo</button>

@@ -51,7 +51,7 @@ export default function Footer() {
             <h2 className="display text-lg">Contact Us</h2>
             <ul className="mt-3 space-y-1.5 text-[15px] text-[#F8DCE9]">
               <li><a href={site.map} target="_blank" rel="noopener noreferrer" className="group inline-block py-0.5 hover:text-white">{site.address}<span className="mt-1 block font-bold text-[#FFB3D1] group-hover:text-white">Get directions →</span></a></li>
-              <li className="py-0.5 whitespace-nowrap">OPD: {site.opd}</li>
+              <li className="py-0.5">OPD hours{site.opdLines.map((l) => <span key={l} className="block whitespace-nowrap">{l}</span>)}<span className="block text-[13px] text-[#F8DCE9]/80">{site.registration}</span></li>
               <li><EmailLink className="inline-block py-0.5 break-all hover:text-white" /></li>
             </ul>
           </div>
