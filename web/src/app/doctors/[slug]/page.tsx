@@ -20,7 +20,7 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
   const d = doctors.find((x) => x.slug === params.slug);
   if (!d) notFound();
   const dept = departments.find((x) => x.doctor === d.slug);
-  const ld = { "@context": "https://schema.org", "@type": "Physician", name: d.name, medicalSpecialty: d.specialty, image: d.photo, description: d.bio };
+  const ld = { "@context": "https://schema.org", "@type": "Physician", name: d.name, medicalSpecialty: d.specialty, image: d.photo, description: d.bio, alumniOf: d.qualifications.map((q) => q.from) };
 
   const woman = d.specialty.startsWith("Gyn"); // same colours and icons as the doctors list
   const colour = woman ? "#c2346b" : "#1f7a68";
@@ -36,6 +36,7 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
             <span className="mt-4 inline-block w-fit rounded-full bg-[var(--c)] px-4 py-1.5 text-sm font-bold text-white">{d.specialty}</span>
             <h1 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)] leading-tight">{d.name}</h1>
             <p className="text-lg text-ink-soft">{d.role}</p>
+            <p className="mt-1 font-bold text-[var(--c)]">{d.qualifications.map((q) => q.degree).join(" · ")}</p>
             <p className="dwords mt-4 max-w-xl text-lg leading-relaxed">
               {d.bio.split(" ").map((w, k) => <Fragment key={k}><span style={{ animationDelay: `${0.35 + k * 0.045}s` }}>{w}</span>{" "}</Fragment>)}
             </p>
@@ -55,6 +56,15 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
             <p className="card bob absolute -bottom-4 left-4 !rounded-2xl px-5 py-3 text-sm"><b className="display block text-2xl leading-tight text-[var(--c)]">{d.experience}</b>of experience</p>
           </div>
         </div>
+      </section>
+
+      <section className="wrap pt-10" aria-labelledby="qual-h">
+        <h2 id="qual-h" className="display reveal h-sec text-center">Qualifications</h2>
+        <ul className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-3">
+          {d.qualifications.map((q) => (
+            <li key={q.degree} className="card reveal w-full p-5 sm:w-[calc(50%-0.375rem)] lg:w-[calc(33.333%-0.5rem)]"><p className="display text-3xl text-[var(--c)]">{q.degree}</p><p className="mt-1 text-ink-soft">{q.from}</p></li>
+          ))}
+        </ul>
       </section>
 
       <section className="wrap py-10" aria-labelledby="care-h">

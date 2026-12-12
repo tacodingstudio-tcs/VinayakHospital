@@ -17,13 +17,14 @@ export const site = {
 
 export type Doctor = {
   slug: string; name: string; specialty: string; role: string; photo: string;
-  experience: string; bio: string; care: string[]; resource: { label: string; title: string; href: string };
+  experience: string; qualifications: { degree: string; from: string }[]; bio: string; care: string[]; resource: { label: string; title: string; href: string };
 };
 
 export const doctors: Doctor[] = [
   {
     slug: "dr-pradhyuman-jadav", name: "Dr Pradhyuman Jadav", specialty: "Pediatrician", role: "Child Specialist",
     photo: "/img/viyananksir.jpeg", experience: "13 Years",
+    qualifications: [{ degree: "MBBS", from: "Government Medical College, Jamnagar (MPSMC)" }, { degree: "DCH", from: "D Y Patil Medical College, Mumbai" }, { degree: "PGPN", from: "Boston, USA" }],
     bio: "Dr. Pradhyuman takes the time to listen to every parent's concerns and explains things in plain language, without rushing an appointment. Known across Kodinar for his patience with even the fussiest toddlers. He has been caring for children for 13 years, including his earlier years serving at a trust hospital.",
     care: ["Newborn & Neonatal Care", "Child Vaccination", "Routine Check-ups & Growth Monitoring", "Treatment for Childhood Illnesses", "Emergency Pediatric Care"],
     resource: { label: "Parent Resource", title: "Keep Your Child's Vaccinations Organized", href: "/resources/vaccination-tracker" },
@@ -31,6 +32,7 @@ export const doctors: Doctor[] = [
   {
     slug: "dr-hetal-jadav", name: "Dr Hetal Jadav", specialty: "Gynaecologist", role: "Women's Health Specialist",
     photo: "/img/vinayankmrs.jpeg", experience: "Around 6 Years",
+    qualifications: [{ degree: "MBBS", from: "Government Medical College, Jamnagar (MPSMC)" }, { degree: "DGO", from: "Government Medical College, Bhuj (GAIMS)" }],
     bio: "Dr. Hetal believes every woman deserves to feel heard and comfortable, whether it's a routine check-up or a high-risk pregnancy. Her calm, reassuring manner has made her a trusted presence for families across Kodinar through pregnancy, delivery, and beyond.",
     care: ["Pregnancy Care & Prenatal Check-ups", "Normal Delivery", "Postnatal Care", "Routine Gynecological Check-ups", "High-Risk Pregnancy Management"],
     resource: { label: "Patient Resource", title: "Explore Women's Health Topics", href: "/resources/womens-health" },
