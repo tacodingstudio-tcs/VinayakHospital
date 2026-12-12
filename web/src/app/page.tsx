@@ -54,6 +54,7 @@ export default function Home() {
                 <div className="min-w-0 pb-1">
                   <p className="text-xs font-bold uppercase tracking-wider text-clay">{d.specialty} · {d.experience}</p>
                   <h3 className="display mt-1 text-2xl leading-tight sm:text-3xl">{d.name}</h3>
+                  <p className="mt-1 text-sm font-bold text-ink-soft">{d.qualifications.map((q) => q.degree).join(" · ")}</p>
                   <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{d.bio}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-4">
                     <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay !px-5 !py-2 !text-sm max-sm:!whitespace-normal max-sm:text-center">Book with {d.name}</Link>
