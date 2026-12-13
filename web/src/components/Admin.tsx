@@ -68,11 +68,11 @@ export default function Admin() {
       {msg && <p role="status" className="mt-6 rounded-xl bg-cream-2 p-4">{msg}</p>}
 
       <div className="mt-5 overflow-x-auto">
-        {tab === "appointments" && <table className="w-full min-w-[720px] text-left text-sm"><thead><tr className="eyebrow"><th className="py-3">Received</th><th>Name</th><th>Mobile</th><th>Doctor</th><th>Date</th><th>Message</th></tr></thead><tbody>
-          {rows.map((a) => <tr key={a.id} className="border-t border-ink/10 align-top"><td className="py-3">{when(a.createdAt)}</td><td>{a.fullName}</td><td><a href={`tel:${a.mobileNumber}`} className="underline">{a.mobileNumber}</a></td><td>{a.doctorName}</td><td>{new Date(a.appointmentDate).toLocaleDateString("en-IN")}</td><td>{a.message}</td></tr>)}</tbody></table>}
+        {tab === "appointments" && <table className="w-full min-w-[720px] text-left text-sm"><thead><tr className="eyebrow"><th className="py-3">Received</th><th>Name</th><th>Mobile</th><th>Doctor</th><th>Date</th><th>Message</th><th></th></tr></thead><tbody>
+          {rows.map((a) => <tr key={a.id} className="border-t border-ink/10 align-top"><td className="py-3">{when(a.createdAt)}</td><td>{a.fullName}</td><td><a href={`tel:${a.mobileNumber}`} className="underline">{a.mobileNumber}</a></td><td>{a.doctorName}</td><td>{new Date(a.appointmentDate).toLocaleDateString("en-IN")}</td><td>{a.message}</td><td className="text-right"><button className="underline" onClick={() => { if (confirm("Delete this appointment permanently?")) act(() => call(`/appointments/${a.id}`, { method: "DELETE" }), "Appointment deleted."); }}>Delete</button></td></tr>)}</tbody></table>}
 
-        {tab === "leads" && <table className="w-full min-w-[640px] text-left text-sm"><thead><tr className="eyebrow"><th className="py-3">Received</th><th>Name</th><th>Mobile</th><th>Email</th><th>Due date</th></tr></thead><tbody>
-          {rows.map((a) => <tr key={a.id} className="border-t border-ink/10"><td className="py-3">{when(a.createdAt)}</td><td>{a.name}</td><td>{a.mobile}</td><td>{a.email}</td><td>{new Date(a.estimatedDueDate).toLocaleDateString("en-IN")}</td></tr>)}</tbody></table>}
+        {tab === "leads" && <table className="w-full min-w-[640px] text-left text-sm"><thead><tr className="eyebrow"><th className="py-3">Received</th><th>Name</th><th>Mobile</th><th>Email</th><th>Due date</th><th></th></tr></thead><tbody>
+          {rows.map((a) => <tr key={a.id} className="border-t border-ink/10"><td className="py-3">{when(a.createdAt)}</td><td>{a.name}</td><td>{a.mobile}</td><td>{a.email}</td><td>{new Date(a.estimatedDueDate).toLocaleDateString("en-IN")}</td><td className="text-right"><button className="underline" onClick={() => { if (confirm("Delete this lead permanently?")) act(() => call(`/leads/${a.id}`, { method: "DELETE" }), "Lead deleted."); }}>Delete</button></td></tr>)}</tbody></table>}
 
         {tab === "reviews" && <ul className="divide-y divide-ink/10">{rows.map((r) => (
           <li key={r.id} className="flex flex-wrap items-start justify-between gap-4 py-5">

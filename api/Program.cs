@@ -134,6 +134,16 @@ var admin = app.MapGroup("/api/admin").AddEndpointFilter(async (ctx, next) =>
 
 admin.MapGet("/appointments", async (ApplicationDbContext db) => await db.Appointments.OrderByDescending(a => a.Id).ToListAsync());
 admin.MapGet("/leads", async (ApplicationDbContext db) => await db.PregnancyLeads.OrderByDescending(a => a.Id).ToListAsync());
+admin.MapDelete("/leads/{id:int}", async (int id, ApplicationDbContext db) =>
+{
+    var l = await db.PregnancyLeads.FindAsync(id); if (l is null) return Results.NotFound();
+    db.PregnancyLeads.Remove(l); await db.SaveChangesAsync(); return Results.Ok();
+});
+admin.MapDelete("/appointments/{id:int}", async (int id, ApplicationDbContext db) =>
+{
+    var x = await db.Appointments.FindAsync(id); if (x is null) return Results.NotFound();
+    db.Appointments.Remove(x); await db.SaveChangesAsync(); return Results.Ok();
+});
 admin.MapGet("/reviews", async (ApplicationDbContext db) => await db.Reviews.OrderByDescending(a => a.Id).ToListAsync());
 admin.MapPost("/reviews/{id:int}/approve", async (int id, bool approved, ApplicationDbContext db) =>
 {
