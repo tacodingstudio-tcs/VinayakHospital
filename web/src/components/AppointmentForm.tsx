@@ -48,7 +48,7 @@ export default function AppointmentForm() {
     );
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-x-6 gap-y-3 md:flex-1 md:grid-cols-6 md:grid-rows-[auto_auto_1fr_auto] [@media(min-height:700px)]:gap-y-7" aria-label="Book an appointment">
+    <form onSubmit={submit} noValidate className="grid gap-x-6 gap-y-3 md:flex-1 md:grid-cols-6 md:grid-rows-[auto_auto_1fr_auto] [@media(min-height:700px)]:gap-y-7" aria-label="Appointments">
       <div className="md:col-span-2">
         <label htmlFor="a-name" className="eyebrow">Full name *</label>
         <input id="a-name" name="fullName" required autoComplete="name" className="field !py-2 [@media(min-height:700px)]:!py-3" aria-invalid={!!err("fullName")} />

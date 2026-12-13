@@ -114,7 +114,7 @@ export default function Calculator() {
               <div className="mt-5 flex flex-wrap gap-2">
                 <Link href={`/resources/pregnancy/week-${wk}`} className="btn btn-light !px-5 !py-2.5">Read about week {wk} →</Link>
                 <Link href="/resources/hospital-bag-checklist" className="btn btn-ghost-light !px-5 !py-2.5">Hospital bag checklist</Link>
-                <Link href="/contact?doctor=Dr%20Hetal%20Jadav" className="btn btn-clay !px-5 !py-2.5">Book with Dr Hetal Jadav</Link>
+                <Link href="/contact?doctor=Dr%20Hetal%20Jadav" className="btn btn-clay !px-5 !py-2.5">Appointments with Dr Hetal Jadav</Link>
               </div>
               {saved === "ok" && <p role="status" className="mt-3 text-sm text-[#F8DCE9]">Thank you. Our team may contact you.</p>}
               {saved === "fail" && <p role="status" className="mt-3 text-sm text-[#F8DCE9]">We could not save your details, but your result above is still correct.</p>}

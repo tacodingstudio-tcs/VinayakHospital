@@ -73,7 +73,7 @@ export default async function WeekPage({ params }: { params: { week: string } })
       <section className="wrap py-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {n > 1 ? <Link href={`/resources/pregnancy/week-${n - 1}`} className="btn btn-ghost">← Week {n - 1}</Link> : <span />}
-          <Link href="/contact" className="btn btn-clay">Book a visit</Link>
+          <Link href="/contact" className="btn btn-clay">Appointments</Link>
           {n < 40 ? <Link href={`/resources/pregnancy/week-${n + 1}`} className="btn btn-ghost">Week {n + 1} →</Link> : <span />}
         </div>
         <p className="mt-5 max-w-2xl text-sm text-ink-soft">General information only. It is not a diagnosis or medical advice. Please talk to your doctor about your own pregnancy.</p>

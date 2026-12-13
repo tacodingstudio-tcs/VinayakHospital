@@ -38,7 +38,7 @@ export default function ServicesExplorer() {
           <p className="mt-3 text-sm text-white/85">{dep.overview}</p>
           {doc && <p className="mt-3 text-sm">Led by <Link href={`/doctors/${doc.slug}`} className="font-bold underline">{doc.name}</Link></p>}
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link href={doc ? `/contact?doctor=${encodeURIComponent(doc.name)}` : "/contact"} className="btn btn-light !px-4 !py-2 !text-sm">{doc ? `Book with ${doc.name}` : "Book appointment"}</Link>
+            <Link href={doc ? `/contact?doctor=${encodeURIComponent(doc.name)}` : "/contact"} className="btn btn-light !px-4 !py-2 !text-sm">{doc ? `Appointments with ${doc.name}` : "Appointments"}</Link>
             <Link href={`/departments/${dep.slug}`} className="btn btn-ghost-light !px-4 !py-2 !text-sm">Full page →</Link>
           </div>
         </aside>
@@ -53,7 +53,7 @@ export default function ServicesExplorer() {
                 <div className="border-t border-ink/10 bg-cream px-4 py-3 text-[15px]">
                   <p className="text-ink-soft">{it.desc}</p>
                   <div className="mt-2 flex flex-wrap gap-3 text-sm font-bold text-clay">
-                    <Link href={doc ? `/contact?doctor=${encodeURIComponent(doc.name)}` : "/contact"}>{doc ? `Book with ${doc.name}` : <>Book<span className="sr-only"> {it.title}</span></>} →</Link>
+                    <Link href={doc ? `/contact?doctor=${encodeURIComponent(doc.name)}` : "/contact"}>{doc ? `Appointments with ${doc.name}` : <>Appointments<span className="sr-only"> for {it.title}</span></>} →</Link>
                     <a href={`tel:${site.tel}`}>Call {site.phone}</a>
                   </div>
                 </div>

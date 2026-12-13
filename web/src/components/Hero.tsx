@@ -50,7 +50,7 @@ export default function Hero() {
         </h1>
         <p className="hero-fade mt-6 max-w-lg text-lg leading-relaxed text-cream/85">Care for women and children, close to home. Every story here begins with a family.</p>
         <div className="hero-fade mt-5 flex flex-wrap gap-3">
-          <Link href="/contact" className="btn btn-clay">Book an appointment <span aria-hidden>→</span></Link>
+          <Link href="/contact" className="btn btn-clay">Appointments <span aria-hidden>→</span></Link>
           <a href={`tel:${site.tel}`} className="btn btn-ghost-light">Emergency {site.phone}</a>
         </div>
       </div>

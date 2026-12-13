@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: { params: { slug: string }
             <span className="mx-auto grid h-16 w-16 place-items-center rounded-full text-3xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" style={{ background: "color-mix(in srgb, var(--c) 14%, white)" }} aria-hidden>👩‍⚕️</span>
             <p className="display mt-3 text-xl">Have a question?</p>
             <p className="mt-1 text-sm text-ink-soft">Talk it through with our gynecologist.</p>
-            <Link href="/contact?doctor=Dr%20Hetal%20Jadav" className="btn btn-clay mt-4 w-full">Book with Dr Hetal Jadav</Link>
+            <Link href="/contact?doctor=Dr%20Hetal%20Jadav" className="btn btn-clay mt-4 w-full">Appointments with Dr Hetal Jadav</Link>
           </div>
           {next.length > 0 && (
             <nav aria-label="Read next">

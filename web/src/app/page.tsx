@@ -12,7 +12,7 @@ const why = [
   ["Emergency support", "Round-the-clock emergency care when your family needs it most."],
   ["Trusted healthcare", "Families across Kodinar trust Vinayak for their most important health decisions."],
 ];
-const steps = ["Choose a department", "Book an appointment", "Visit the hospital", "Receive compassionate care"];
+const steps = ["Choose a department", "Call for an appointment", "Visit the hospital", "Receive compassionate care"];
 
 const H2 = "display h-sec";
 
@@ -57,7 +57,7 @@ export default function Home() {
                   <p className="mt-1 text-sm font-bold text-ink-soft">{d.qualifications.map((q) => q.degree).join(" · ")}</p>
                   <p className="mt-2 line-clamp-2 text-sm text-ink-soft">{d.bio}</p>
                   <div className="mt-4 flex flex-wrap items-center gap-4">
-                    <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay !px-5 !py-2 !text-sm max-sm:!whitespace-normal max-sm:text-center">Book with {d.name}</Link>
+                    <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay !px-5 !py-2 !text-sm max-sm:!whitespace-normal max-sm:text-center">Appointments with {d.name}</Link>
                     <Link href={`/doctors/${d.slug}`} className="inline-block py-1 text-sm font-bold text-clay underline underline-offset-4">View profile →</Link>
                   </div>
                 </div>

@@ -56,7 +56,7 @@ export default function Department({ params }: { params: { slug: string } }) {
             </Link>
           )}
           <div className="flex flex-wrap gap-3">
-            <Link href={doc ? `/contact?doctor=${encodeURIComponent(doc.name)}` : "/contact"} className="btn btn-clay">{doc ? `Book with ${doc.name}` : "Book an appointment"}</Link>
+            <Link href={doc ? `/contact?doctor=${encodeURIComponent(doc.name)}` : "/contact"} className="btn btn-clay">{doc ? `Appointments with ${doc.name}` : "Appointments"}</Link>
             <a href={`tel:${site.tel}`} className="btn btn-ghost">{emergency ? "Emergency " : "Call "}{site.phone}</a>
           </div>
         </div>

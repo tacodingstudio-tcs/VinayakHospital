@@ -75,7 +75,7 @@ export default function ToolTiles() {
           <svg aria-hidden viewBox="0 0 400 20" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-3 w-full"><path d="M0 14Q50 0 110 10T230 9T340 12T400 6V20H0Z" fill={ch.hill} /></svg>
           <p className="relative text-sm leading-snug max-sm:text-[11px]"><span className="mr-2 text-[11px] font-extrabold uppercase tracking-wider opacity-80 max-sm:block">{ch.name}</span><span className="max-sm:sr-only">{journey.care}</span></p>
           <div className="relative flex flex-wrap items-center gap-3 max-sm:flex-nowrap max-sm:items-stretch max-sm:gap-1.5">
-            {journey.doctors.map((d) => <Link key={d.name} href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay !px-5 !py-2 !text-sm max-sm:!min-h-[40px] max-sm:flex-1 max-sm:!px-2 max-sm:text-center max-sm:!text-[12px] max-sm:leading-tight">Book with {d.name}</Link>)}
+            {journey.doctors.map((d) => <Link key={d.name} href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay !px-5 !py-2 !text-sm max-sm:!min-h-[40px] max-sm:flex-1 max-sm:!px-2 max-sm:text-center max-sm:!text-[12px] max-sm:leading-tight">Appointments with {d.name}</Link>)}
           </div>
         </div>
       )}

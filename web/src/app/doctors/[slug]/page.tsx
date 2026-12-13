@@ -41,7 +41,7 @@ export default function DoctorPage({ params }: { params: { slug: string } }) {
               {d.bio.split(" ").map((w, k) => <Fragment key={k}><span style={{ animationDelay: `${0.35 + k * 0.045}s` }}>{w}</span>{" "}</Fragment>)}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay dshine">Book with {d.name}</Link>
+              <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay dshine">Appointments</Link>
               {dept && <Link href={`/departments/${dept.slug}`} className="btn btn-ghost">{dept.name}</Link>}
             </div>
           </div>

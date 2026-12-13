@@ -15,7 +15,7 @@ const inter = Nunito({ subsets: ["latin"], variable: "--font-inter", display: "s
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | Kodinar`, template: `%s | ${site.short}` },
-  description: "Trusted pediatric, gynecology and maternity care in Kodinar. 24/7 emergency. Book an appointment with Dr Pradhyuman Jadav or Dr Hetal Jadav.",
+  description: "Trusted pediatric, gynecology and maternity care in Kodinar. 24/7 emergency. Call to arrange a visit with Dr Pradhyuman Jadav or Dr Hetal Jadav.",
   openGraph: { type: "website", siteName: site.name, images: ["/img/reception.jpeg"], locale: "en_IN" },
   alternates: { canonical: "/" },
 };

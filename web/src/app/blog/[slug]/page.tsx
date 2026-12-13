@@ -29,7 +29,7 @@ export default async function Post({ params }: { params: { slug: string } }) {
       <div className="wrap mt-12 max-w-3xl space-y-6 text-lg leading-relaxed">
         {paras.map((t, i) => <p key={i}>{t}</p>)}
         <p className="rounded-2xl bg-cream-2 p-6 text-sm text-ink-soft">General information only, not medical advice. Please speak to your doctor about your own situation.</p>
-        <Link href="/contact" className="btn btn-clay">Book an appointment</Link>
+        <Link href="/contact" className="btn btn-clay">Appointments</Link>
       </div>
     </article>
   );

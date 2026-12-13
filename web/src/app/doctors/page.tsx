@@ -43,7 +43,7 @@ export default function Doctors() {
                 {d.care.map((c, k) => <li key={c} className="dchip" style={{ animationDelay: `${0.5 + k * 0.12}s` }}>{c}</li>)}
               </ul>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay dshine">Book with {d.name}</Link>
+                <Link href={`/contact?doctor=${encodeURIComponent(d.name)}`} className="btn btn-clay dshine">Appointments</Link>
                 <Link href={`/doctors/${d.slug}`} className="btn btn-ghost">Full profile</Link>
               </div>
               <div className="mt-6"><Link href={d.resource.href} className="hrow group flex items-center justify-between gap-3 rounded-r-2xl py-3 pl-5 pr-3">

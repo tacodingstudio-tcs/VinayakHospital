@@ -24,7 +24,7 @@ const CH: Ch[] = [
     sky: ["#59b6ff", "#d6f1ff"], orb: { x: 470, y: 180, s: 1, fill: "#fff3a6" }, back: "#7ad39e", front: "#43b17b", stars: 0, clouds: 1, sil: "#2e9663", tree: "#2a8f5c", win: 0, birds: 1, ff: 0, rb: 0.7, mist: 0 },
   { vil: 1, gar: 0, hos: 0, label: "Women's health", title: "Care doesn't end with motherhood", line: "Because she matters too.", desc: "Check-ups and guidance for women through every stage of life.", href: "/services", cta: "All services",
     sky: ["#ffb27a", "#ffe7c2"], orb: { x: 1160, y: 320, s: 1.1, fill: "#ffd36b" }, back: "#a8d68a", front: "#6fb261", stars: 0, clouds: 0.8, sil: "#4d8f49", tree: "#3f8a45", win: 0, birds: 0.8, ff: 0, rb: 0, mist: 0 },
-  { vil: 0, gar: 1, hos: 1, label: "Together", title: "A lifetime of care", line: "Your family's health isn't a single moment.", desc: "We are here for every chapter. Come and say hello.", href: "/contact", cta: "Book an appointment",
+  { vil: 0, gar: 1, hos: 1, label: "Together", title: "A lifetime of care", line: "Your family's health isn't a single moment.", desc: "We are here for every chapter. Come and say hello.", href: "/contact", cta: "Appointments",
     sky: ["#ff7f7a", "#ffd0a0"], orb: { x: 800, y: 440, s: 1.5, fill: "#ffe07a" }, back: "#c95f7e", front: "#7c3f77", stars: 0, clouds: 0.5, sil: "#552d63", tree: "#65366f", win: 1, birds: 0.5, ff: 0.8, rb: 0, mist: 0 },
 ];
 const N = CH.length;

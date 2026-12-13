@@ -11,6 +11,7 @@ export const site = {
   opdLines: ["Mon – Sat: 9:30 AM – 1:00 PM", "Mon – Sat: 4:30 PM – 7:00 PM", "Sunday: 9:30 AM – 1:00 PM"],
   registration: "Registration opens at 8:00 AM",
   emergency: "24 hours, every day",
+  onlineBooking: false, // set true to switch the contact-page request form back on
   map: "https://www.google.com/maps?q=20.7903431,70.7058077",
   mapEmbed: "https://www.google.com/maps?q=20.7903431,70.7058077&z=15&output=embed",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",

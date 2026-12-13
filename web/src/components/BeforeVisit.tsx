@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 // Practical answers shown where people decide to visit. Fees and call-back times are left out until the hospital confirms them.
 export default function BeforeVisit({ child = false }: { child?: boolean }) {
   const qa: [string, string, React.ReactNode][] = [
-    ["📅", "Is my appointment confirmed?", "Not until our team calls you to confirm it. Sending the form is a request."],
+    ["📅", "How do I get an appointment?", "Please call us during OPD hours and our team will arrange a time with you."],
     ["🎒", "What should I bring?", `ID, your current medicines and past reports.${child ? " For a child, bring the vaccination card too." : " For a child, also bring the vaccination card."}`],
     ["₹", "What will it cost?", <>Please call <a href={`tel:${site.tel}`} className="font-bold underline underline-offset-2">{site.phone}</a> to ask before your visit.</>],
     ["🚑", "What if it’s an emergency?", <>Call <a href={`tel:${site.tel}`} className="font-bold text-[#c4161c] underline underline-offset-2">{site.phone}</a> straight away or come to the hospital. Don’t wait for a booking.</>],
